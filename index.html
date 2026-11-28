@@ -17,12 +17,14 @@
 
   <section class="card" id="login">
     <h2><span class="n">★</span> 나는 누구인가요?</h2>
-    <p class="hint">이름은 쓰지 않아요. 학급·모둠·번호만 고르면 됩니다. 이 기기에서 쓴 내용은 자동으로 저장돼요.</p>
-    <div class="row" style="max-width:560px">
+    <p class="hint">학급·모둠·번호를 고르고 이름을 적어요. 이 기기에서 쓴 내용은 자동으로 저장돼요.</p>
+    <div class="row" style="max-width:760px">
       <div class="field"><label for="cls">학급</label><select id="cls"></select></div>
       <div class="field"><label for="grp">모둠</label><select id="grp"></select></div>
       <div class="field"><label for="num">모둠 안 번호</label><select id="num"></select></div>
+      <div class="field"><label for="nm">이름</label><input type="text" id="nm" maxlength="12" autocomplete="off" placeholder="예) 홍길동"></div>
     </div>
+    <p class="note" style="max-width:760px">🔒 <b>이름은 이 기기에만 저장</b>되고 선생님께 제출되는 내용(공유 시트)에는 들어가지 않아요. 마지막에 만드는 <b>프로젝트 문서와 포스터</b>에만 표시됩니다. 함께 쓰는 기기라면 수업이 끝난 뒤 아래 ‘이 기기에 저장된 내 기록 지우기’를 눌러 주세요.</p>
     <div class="btns"><button class="btn" id="go" type="button">시작하기</button></div>
   </section>
 
@@ -50,15 +52,16 @@
   fill($('#grp'), Array.from({length: C.GROUPS || 8}, (_, i) => String(i + 1)), '모둠');
   fill($('#num'), Array.from({length: C.MAX_NUMBER || 6}, (_, i) => String(i + 1)), '번');
   const u = user();
-  if (u) { $('#cls').value = u.cls; $('#grp').value = u.grp; $('#num').value = u.num; }
+  if (u) { $('#cls').value = u.cls; $('#grp').value = u.grp; $('#num').value = u.num; $('#nm').value = AKN.getName(u); }
 
   function showList() {
     const u = user(); const m = meta();
-    $('#me').textContent = who(u);
+    $('#me').textContent = who(u) + (AKN.getName(u) ? ' ' + AKN.getName(u) : '');
     $('#cards').innerHTML = WS.map(w => {
       const st = m.submitted[w.id] ? `<span class="badge g">● 제출함</span>` : (m.saved[w.id] ? `<span class="badge a">◐ 작성 중</span>` : `<span class="badge">○</span>`);
       return `<a class="wscard" href="ws${w.id}.html"><span class="st">${st}</span><div class="no">활동지 ${w.id} · ${w.lesson}</div><h3>${esc(w.title)}</h3><div class="meta">${esc(w.stage)}${w.group ? ' · 모둠 활동' : ''}</div></a>`;
-    }).join('');
+    }).join('') +
+      `<a class="wscard finish" href="report.html"><span class="st"><span class="badge g">마무리</span></span><div class="no">활동지 8 다음 · 8차시</div><h3>나의 프로젝트 문서 & 포스터</h3><div class="meta">활동지 1~8 기록을 모아 문서로 만들고 내려받기 → 포스터 만들기</div></a>`;
     $('#list').style.display = '';
   }
   // 구글 시트의 실제 제출 기록으로 ‘제출함’ 표시 맞추기 (시트에서 지우면 여기서도 사라짐)
@@ -84,6 +87,7 @@
     if (old && (old.cls !== nu.cls || old.grp !== nu.grp || old.num !== nu.num) &&
         !confirm(`${who(old)}에서 ${who(nu)}(으)로 바꿀까요?\n(바꾸기 전 내용은 이 기기에 그대로 남아 있어요)`)) return;
     setUser(nu);
+    AKN.setName($('#nm').value, nu);
     const next = q.get('next');
     if (next && /^ws[1-8]\.html$/.test(next)) location.href = next; else { showList(); syncStatus(); AKN.toast(who(nu) + '(으)로 시작합니다'); }
   });

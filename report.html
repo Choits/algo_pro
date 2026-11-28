@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>나의 프로젝트 문서 · 아키네이터의 비밀</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style id="doc-css">
+.doc{background:#fff;color:#1E2430;font-family:"Noto Sans KR","Malgun Gothic",sans-serif;font-size:14.5px;line-height:1.65;word-break:keep-all}
+.doc h1{font-size:26px;color:#1F3B63;margin:0 0 4px;letter-spacing:-.5px}
+.doc .kick{font-size:13px;font-weight:800;color:#2E9E6B;letter-spacing:.5px}
+.doc .ptitle{font-size:18px;font-weight:800;color:#2C5282;margin:2px 0 12px}
+.doc h2{font-size:18px;color:#fff;background:#1F3B63;border-radius:8px;padding:6px 12px;margin:26px 0 10px}
+.doc h2 small{font-weight:500;opacity:.85;font-size:13px;margin-left:6px}
+.doc h3{font-size:15px;color:#1F3B63;margin:16px 0 6px}
+.doc h3:before{content:'■ ';color:#2E9E6B}
+.doc table{width:100%;border-collapse:collapse;margin:4px 0 8px;font-size:13.5px}
+.doc th,.doc td{border:1px solid #C9D1DC;padding:5px 8px;vertical-align:top;text-align:left}
+.doc th{background:#E8EEF7;color:#1F3B63;font-weight:800;white-space:nowrap}
+.doc td.k{background:#F5F7FA;font-weight:700;color:#4A5262;width:120px;white-space:nowrap}
+.doc td.c,.doc th.c{text-align:center}
+.doc .ft td,.doc .ft th{text-align:center;padding:3px 4px;font-size:12.5px}
+.doc .code{background:#2B2622;color:#F3EEE9;border-radius:8px;padding:10px 14px;font-size:13.5px;line-height:1.8}
+.doc .code b{color:#FFC27A}
+.doc .chain{font-weight:800;color:#1F3B63}
+.doc .big{font-size:20px;font-weight:800;color:#E0873A}
+.doc .miss{display:inline-block;background:#FFF3B0;color:#8A5D0B;border-radius:4px;padding:0 6px;font-size:12.5px;font-weight:700}
+.doc ul.tree{margin:4px 0 4px 6px;padding-left:16px}
+.doc ul.tree li{margin:2px 0}
+.doc .yes{color:#1E6B47;font-weight:800}.doc .no{color:#B03A2E;font-weight:800}
+.doc .meta td{font-size:14px}
+.doc .note{background:#F2F6FB;border-radius:6px;padding:6px 10px;color:#4A5262;font-size:13px;margin:6px 0}
+.doc p{margin:4px 0}
+</style>
+<style>
+.ctrl{position:sticky;top:52px;z-index:20}
+.check li{margin:2px 0;font-size:14px}
+.check .ok{color:var(--green-ink)} .check .bad{color:var(--amber-ink)}
+#docBox{background:#fff;border:1px solid var(--line-2);border-radius:var(--radius);box-shadow:var(--shadow);padding:34px 40px}
+@media (max-width:640px){#docBox{padding:18px 14px}}
+@media print{
+  @page{size:A4;margin:14mm 12mm}
+  .ctrl,.no-print,#mine{display:none!important}
+  #docBox{border:0;box-shadow:none;padding:0}
+  .doc h2{break-after:avoid}
+  .doc table,.doc .code{break-inside:avoid}
+  .doc .miss{background:none;color:#999;border:1px dashed #bbb}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="ws-head no-print">
+    <span class="tag">8차시 · 마무리</span><span class="tag">공유·확장</span>
+    <h1>나의 프로젝트 문서</h1>
+    <p>활동지 1~8에 기록한 내용이 경남 시·군 아키네이터 예시처럼 한 편의 문서로 모였어요. <b>노란 칸</b>은 아직 비어 있는 곳이에요.</p>
+  </div>
+
+  <section class="card ctrl no-print">
+    <div class="btns" style="margin:0">
+      <button type="button" class="btn ghost sm" id="pull" title="다른 기기에서 제출한 내 활동지 1~8을 이 기기로 가져옵니다">내 제출 모두 불러오기</button>
+      <button type="button" class="btn ghost sm" id="refresh">다시 모으기</button>
+      <span class="sp" style="flex:1"></span>
+      <button type="button" class="btn sm" id="pdf">PDF로 저장</button>
+      <button type="button" class="btn sm" id="word">Word로 저장</button>
+      <a class="btn green sm" href="poster.html">포스터 만들기 ▶</a>
+    </div>
+  </section>
+
+  <section class="card no-print" id="mine">
+    <h2><span class="n">✎</span> 문서에 직접 쓰는 칸</h2>
+    <div class="row">
+      <div class="field" style="flex:1 1 320px"><label for="ptitle">프로젝트 이름</label><input type="text" id="ptitle" maxlength="40" placeholder="예) 질문 다섯 번이면 찾는 우리 동네 탐험 아키네이터"></div>
+    </div>
+    <div class="field" style="margin-top:10px"><label for="oneline">한 문장 성찰 <b style="color:var(--red)">(꼭 직접 쓰기)</b></label>
+      <textarea id="oneline" rows="2" placeholder="이 프로젝트에서 내가 가장 크게 배운 점이나 달라진 생각을 한 문장으로"></textarea></div>
+    <details style="margin-top:10px"><summary><b>빈칸 점검</b> <span id="miss-sum" class="hint"></span></summary><ul class="check" id="check"></ul></details>
+  </section>
+
+  <div id="docBox"><div class="doc" id="doc"></div></div>
+</main>
+<script src="assets/config.js"></script>
+<script src="assets/animals.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/project.js"></script>
+<script>
+(function(){
+  const {$, esc, user, LS, uid, toast} = AKN;
+  AKN.boot(0);
+  if (!user()) { location.replace('index.html?next=ws8.html'); return; }
+  const PJ = window.AKN_PROJECT;
+  const RK = `akn:${uid()}:report`;
+  const mine = LS.get(RK, {});
+  $('#ptitle').value = mine.title || ''; $('#oneline').value = mine.one || '';
+  const saveMine = () => { LS.set(RK, { title: $('#ptitle').value, one: $('#oneline').value }); render(); };
+  $('#ptitle').addEventListener('input', saveMine); $('#oneline').addEventListener('input', saveMine);
+
+  const M = ws => `<span class="miss">비어 있음 · 활동지 ${ws}</span>`;
+  const V = (x, ws) => x ? esc(x) : M(ws);
+  const br = x => esc(x).replace(/\n/g, '<br>');
+  const VB = (x, ws) => x ? br(x) : M(ws);
+  function table(head, body, cls) {
+    return `<table class="${cls || ''}"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${body.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  }
+  function kv(list) { return `<table><tbody>${list.map(([k, v]) => `<tr><td class="k">${esc(k)}</td><td>${v}</td></tr>`).join('')}</tbody></table>`; }
+  function treeHTML(nd, F) {
+    if (!nd) return '';
+    if (nd.f >= 0 && nd.y) return `<li><b>Q. ${esc(F[nd.f])}</b><ul class="tree"><li><span class="yes">예 ${nd.y.c.length}</span><ul class="tree">${treeHTML(nd.y, F)}</ul></li><li><span class="no">아니오 ${nd.n.c.length}</span><ul class="tree">${treeHTML(nd.n, F)}</ul></li></ul></li>`;
+    return `<li>${nd.c.length === 1 ? '<b>' + esc(nd.c[0]) + '</b>' : esc(nd.c.join(', ')) + ' <small>(“○○입니까?”로 하나씩)</small>'}</li>`;
+  }
+
+  let P = null;
+  function render() {
+    P = PJ.build();
+    const me = LS.get(RK, {});
+    const u = P.user, today = new Date().toLocaleDateString('ko-KR');
+    const gamesTxt = P.games.filter(g => g.cnt || g.seq).map(g => `${esc(g.st)} <b>${esc(g.cnt || '?')}번</b>${g.seq ? ` <small>(${esc(g.seq)})</small>` : ''}`).join(' · ');
+    const firstQ = P.tree ? `“${esc(P.tree.first)}” (예 ${P.tree.y} : 아니오 ${P.tree.n})` : '';
+    const t1 = P.t1, t2 = P.t2;
+    let h = '';
+
+    h += `<div class="kick">아키네이터의 비밀 · 정보(알고리즘과 프로그래밍) · 8차시 프로젝트</div>
+      <h1>우리 모둠 아키네이터 프로젝트 문서</h1>
+      <div class="ptitle">${me.title ? esc(me.title) : M('문서 맨 위')}</div>
+      <table class="meta"><tbody><tr><td class="k">학급·모둠·번호</td><td>${esc(u.cls)}반 ${esc(u.grp)}모둠 ${esc(u.num)}번</td><td class="k">이름</td><td>${P.name ? esc(P.name) : '<span class="miss">처음 화면에서 이름 쓰기</span>'}</td></tr>
+      <tr><td class="k">모둠 주제</td><td>${V(P.topic, 2)}</td><td class="k">작성일</td><td>${today}</td></tr></tbody></table>`;
+
+    // 1
+    h += `<h2>1. 문제 정의와 후보 정하기<small>문제 발견 · 문제 구조화</small></h2>`;
+    h += kv([
+      ['문제 진술', P.problem ? `“${esc(P.problem)}”` : M(1)],
+      ['근거 데이터', (gamesTxt || M(1)) + `<br>반 전체 그래프: 평균 질문 수가 가장 적은 전략 <b>${V(P.gmin, 1)}</b>, 가장 많은 전략 <b>${V(P.gmax, 1)}</b>` + (P.clean ? `<br><small>데이터 다듬기: ${esc(P.clean)}</small>` : '')],
+      ['후보', (P.candN ? `<b>${esc(P.candN)}개</b> · ` : '') + VB(P.cands, 2)],
+      ['입력·처리·출력', `입력: ${V(P.ipo.in, 2)} → 처리: ${V(P.ipo.proc, 2)} → 출력: ${V(P.ipo.out, 2)}`]
+    ]);
+    if (P.plan.length) h += `<h3>조사 계획</h3>` + table(['특징 질문', '확인할 자료', '담당', '애매한 후보와 우리 약속'], P.plan.map(r => r.map(esc)));
+
+    // 2
+    h += `<h2>2. 특징 데이터<small>문제 구조화</small></h2><h3>좋은 질문 고르기</h3>`;
+    h += P.gq.length ? table(['좋은 질문 (모두 같은 답)', '나쁜 질문 (답이 갈림)', '나쁜 이유'], P.gq.map(r => r.map(esc))) : `<p>${M(2)}</p>`;
+    if (P.ftFilled) {
+      const used = P.ft.heads.map((hd, c) => c).filter(c => P.ft.heads[c] || P.ft.cells.some(r => r[c]));
+      const yes = c => P.ft.cells.filter(r => r[c] === '1').length;
+      h += `<h3>특징 표 (동물 카드 16장 · 예 = ○)</h3><table class="ft"><thead><tr><th>대상</th>${used.map(c => `<th>${esc(P.ft.heads[c] || '질문' + (c + 1))}</th>`).join('')}</tr></thead><tbody>` +
+        P.ft.names.map((a, r) => `<tr><td><b>${esc(a)}</b></td>${used.map(c => `<td>${P.ft.cells[r][c] === '1' ? '○' : P.ft.cells[r][c] === '0' ? '' : '?'}</td>`).join('')}</tr>`).join('') +
+        `<tr><td><b>예의 수</b></td>${used.map(c => `<td>${yes(c)}/16</td>`).join('')}</tr></tbody></table>`;
+    }
+    h += `<h3>우리 모둠의 약속</h3><p>${VB(P.promise, 2)}</p>`;
+    if (P.ai2.length) h += `<h3>AI 사실 검증</h3>` + table(['AI에게 물은 질문', 'AI의 답', '자료로 확인한 결과', '판단', '이유'], P.ai2.map(r => r.map(br)));
+
+    // 3
+    h += `<h2>3. 알고리즘 설계와 근거<small>컴퓨팅 설계</small></h2><h3>업다운 챔피언전에서 찾은 전략</h3>`;
+    h += kv([
+      ['나의 챔피언전', P.champ.filter(g => g.seq || g.cnt).map(g => `${g.range} <b>${esc(g.cnt || '?')}번</b>${g.seq ? ` <small>(${esc(g.seq)})</small>` : ''}`).join(' · ') || M(3)],
+      ['가장 적게 물은 짝', P.best.length ? `<span class="chain">${P.best.map(esc).join(' → ')}</span>` : M(3)],
+      ['공통 전략', V(P.common, 3)],
+      ['전략의 이름', `${V(P.algoName, 3)}${P.meaning ? ' – ' + esc(P.meaning) : ''}`],
+      ['가운데 수 계산', `1~30의 가운데 ${V(P.mid, 3)}, 업이면 다음 최솟값 ${V(P.nextmin, 3)}, 다운이면 다음 최댓값 ${V(P.nextmax, 3)}`]
+    ]);
+    const pv = i => P.pseudo[i] ? `<b>${esc(P.pseudo[i])}</b>` : '<b>(　)</b>';
+    h += `<h3>의사코드</h3><div class="code">1. 최소 ← ${pv(0)}, 최대 ← ${pv(1)}, 횟수 ← 0<br>2. 최소 ${pv(2)} 최대 인 동안 반복한다.<br>　가운데 ← (최소 + 최대) ÷ 2, 소수점 이하 ${pv(3)}<br>　횟수 ← 횟수 + 1, 가운데 수를 부르고 대답을 듣는다.<br>　‘정답’이면 횟수를 말하고 끝낸다.<br>　‘업’이면 최소 ← 가운데 ${pv(4)} / ‘다운’이면 최대 ← 가운데 ${pv(5)}</div>`;
+    if (P.hc.some(r => r.a || r.b || r.c)) h += `<h3>사람 컴퓨터 실행 기록${P.hcOther ? ` <small>(${esc(P.hcOther)} 순서도)</small>` : ''}</h3>` + table(['비밀 수', '부른 수의 순서', '멈춘 곳과 이유', '원래 모둠의 수정 내용'], P.hc.map(r => [esc(r.k), esc(r.a), br(r.b), br(r.c)]));
+    if (P.eff.some(r => r.some(x => x))) h += `<h3>효율성 비교 (최대 수행 횟수)</h3>` + table(['알고리즘', '최댓값 10', '20', '60', '100'], ['1 순서대로', '2 양 끝 번갈아', '3 이진 탐색'].map((a, i) => [esc(a), ...P.eff[i].map(x => `<span style="display:block;text-align:center">${esc(x)}</span>`)]));
+    if (P.interp.some(x => x)) h += `<p>최댓값이 10배가 되면 알고리즘 1·2는 <b>${V(P.interp[0], 4)}배</b>, 알고리즘 3은 <b>${V(P.interp[1], 4)}번</b> 늘어난다. 알고리즘 2는 알고리즘 ${V(P.interp[2], 4)}과 같다. 왜냐하면 ${V(P.interp[3], 4)}.</p>` + (P.interp[4] ? `<p class="note">우리 반 실제 기록과 비교: ${br(P.interp[4])}</p>` : '');
+    h += `<h3>이진 탐색의 조건</h3><p>뒤섞인 카드에서 해 보니 ${V(P.cond[0], 4)}. → 이진 탐색을 쓰려면 후보가 <b>${V(P.cond[1], 4)}</b> 있어야 한다. (사전은 ${V(P.cond[2], 4)}순, 도서관 책은 ${V(P.cond[3], 4)}순)</p>`;
+    h += `<h3>결정 트리 설계 (동물 카드 16장)</h3>`;
+    if (P.tree) {
+      h += kv([['첫 질문', firstQ], ['두 번째 질문', `예 쪽: ${esc(P.tree.second[0] || '-')} / 아니오 쪽: ${esc(P.tree.second[1] || '-')}`],
+        ['질문 수', `합계 ${P.tree.sum}번 ÷ 16 = <span class="big">평균 약 ${P.tree.avg}번</span>, 최대 ${P.tree.max}번${P.tree.complete ? '' : ' <span class="miss">트리 미완성</span>'}`],
+        ['비교', '하나씩 “○○입니까?” 묻기 약 8.4번 · 치우친 질문부터 약 5.3번 · 절반으로 나누는 질문부터 약 4.1번']]);
+      h += `<ul class="tree">${treeHTML(P.tree.t, P.tree.F)}</ul>`;
+    } else h += `<p>${M(4)}</p>`;
+    if (P.aiClaim.claim || P.aiClaim.calc || P.aiClaim.judge) h += `<h3>AI 주장 검증</h3>` + kv([['AI의 주장', VB(P.aiClaim.claim, 4)], ['우리 계산', VB(P.aiClaim.calc, 4)], ['판단', `<b>${V(P.aiClaim.judge, 4)}</b> – ${VB(P.aiClaim.why, 4)}`]]);
+
+    // 4
+    h += `<h2>4. 엔트리 구현<small>구현</small></h2>`;
+    if (P.map5.length) h += `<h3>설계서 → 블록 대응표</h3>` + table(['3차시 의사코드', '쓴 엔트리 블록', '꾸러미'], P.map5.map(r => [esc(r.code), esc(r.block), esc(r.pkg)]));
+    if (P.hard || P.diff) h += kv([['어려웠던 줄', `${V(P.hard, 5)} → ${V(P.hardHow, 5)}`], ['예측과 다른 곳', `${VB(P.diff, 5)}${P.fixed ? '<br>고친 블록: ' + br(P.fixed) : ''}`]]);
+    h += `<h3>예외 처리 · 함수 · 실험</h3>` + kv([
+      ['예외 처리', `만일 &lt;${V(P.guard.cond, 5)}&gt; 이라면 → “${V(P.guard.say, 5)}” 말하기${P.guard.then ? ' → ' + esc(P.guard.then) : ''}${P.guard.pos ? `<br><small>넣은 곳: ${esc(P.guard.pos)}</small>` : ''}`],
+      ['함수', `${P.fn.name ? `<b>[${esc(P.fn.name)}]</b> ` : M(5)} ${P.fn.body ? '– ' + br(P.fn.body) : ''}${P.fn.good ? `<br>좋아진 점: ${br(P.fn.good)}` : ''}`],
+      ['+1·−1 빼기 실험', `${P.x.seq ? `<span class="chain">${esc(P.x.seq)}</span><br>` : ''}${VB(P.x.what, 5)}`]
+    ]);
+    if (P.lists.length) h += `<h3>리스트 계획</h3>` + table(['리스트 이름', '담는 내용', '항목수'], P.lists.map(r => r.map(esc)));
+    h += `<h3>질문 순서 비교</h3>` + kv([
+      ['순서 A', `${P.ordA.length ? `<span class="chain">${P.ordA.map(esc).join(' → ')}</span>` : M(6)}${P.avgA != null ? ` · 평균 <b>${P.avgA}번</b>, 최대 ${P.maxA}번` : ''}`],
+      ['순서 B', `${P.ordB.length ? `<span class="chain">${P.ordB.map(esc).join(' → ')}</span>` : M(6)}${P.avgB != null ? ` · 평균 <b>${P.avgB}번</b>, 최대 ${P.maxB}번` : ''}`],
+      ['판단', `평균이 더 적은 순서: <b>${V(P.better ? '순서 ' + P.better : '', 6)}</b>${P.betterWhy ? ' – ' + esc(P.betterWhy) : ''}`],
+      ['후보가 2개 이상 남으면', `${V(P.left, 6)}${P.leftQ ? ' → 더 넣을 특징 질문: ' + esc(P.leftQ) : ''}`]
+    ]);
+    h += `<h3>버그 기록</h3>` + (P.bugs.length ? table(['생긴 문제', '원인', '고친 방법'], P.bugs.map(r => r.map(br))) : `<p>${M(6)}</p>`);
+
+    // 5
+    h += `<h2>5. 사용자 테스트와 개선<small>테스트·개선</small></h2>`;
+    h += kv([
+      ['우리 질문', P.qs.some(x => x) ? P.qs.map((q, i) => q ? `Q${i + 1} ${esc(q)}` : '').filter(x => x).join(' / ') : M(7)],
+      ['1차 테스트', t1.n ? `친구 ${t1.n}명 · 정답률 ${t1.hit}/${t1.n} = <span class="big">${t1.rate}%</span> · 평균 질문 수 ${t1.avgq == null ? '-' : '약 ' + t1.avgq + '번'}` : M(7)],
+      ['재테스트 (개선 후)', t2.n ? `친구 ${t2.n}명 · 정답률 ${t2.hit}/${t2.n} = <span class="big">${t2.rate}%</span> · 평균 질문 수 ${t2.avgq == null ? '-' : '약 ' + t2.avgq + '번'}` : M(7)]
+    ]);
+    if (P.wrongWhy.length) h += `<h3>틀린 원인</h3>` + table(['테스터', '생각한 대상 → 프로그램의 답', '어긋난 질문', '원인'], P.wrongWhy.map(r => [`${r.t}번`, `${esc(r.a)} → ${esc(r.b)}`, esc(r.q), esc(r.causes)]));
+    h += `<p>우리 아키네이터의 가장 큰 약점은 <b>${V(P.weak, 7)}</b>이다.${P.hesitate ? ` <small>(친구가 멈칫한 질문: ${esc(P.hesitate)})</small>` : ''}</p>`;
+    h += `<h3>개선한 점</h3>` + (P.improve.length ? `<ul>${P.improve.map(x => `<li><b>${esc(x.t)}</b>${x.txt ? ' – ' + esc(x.txt) : ''}</li>`).join('')}</ul>` : `<p>${M(7)}</p>`);
+    if (P.ai7.length || P.why7.some(x => x)) {
+      h += `<h3>규칙 프로그램과 AI 분류 모델 비교</h3><p>학습 데이터: 특징 표 ${esc(P.td[0] || '?')}줄 + 친구 대답 ${esc(P.td[1] || '?')}줄</p>`;
+      if (P.ai7.length) h += table(['생각한 대상', '넣은 대답', '규칙 프로그램의 답', 'AI 모델의 답(신뢰도)', '더 잘 맞힌 쪽'], P.ai7.map(r => r.map(esc)));
+      h += kv([['규칙 프로그램은 왜?', VB(P.why7[0], 7)], ['AI 모델은 왜?', VB(P.why7[1], 7)], ['AI도 틀린 이유', VB(P.why7[2], 7)]]);
+    }
+
+    // 6 project chart
+    const doneLine = (...xs) => xs.filter(Boolean).join(', ');
+    const chart = [
+      ['문제 발견', doneLine(P.games.some(g => g.cnt) && '업다운 3판 기록', P.gmin && '반 전체 데이터 그래프', P.problem && '문제 진술'),
+        P.gmin ? `평균 질문 수가 가장 적은 전략 ${esc(P.gmin)} / 가장 많은 전략 ${esc(P.gmax)}` : ''],
+      ['문제 구조화', doneLine(P.topic && `주제 ‘${P.topic}’`, P.candN && `후보 ${P.candN}개`, P.gq.length && `좋은 질문 ${P.gq.filter(r => r[0]).length}개`),
+        P.gq.length ? `“${esc(P.gq[0][1] || '')}” 대신 “${esc(P.gq[0][0] || '')}” → ${esc(P.gq[0][2] || '모두 같은 답')}` : ''],
+      ['컴퓨팅 설계', doneLine(P.algoName && `${P.algoName} 발견`, P.tree && '결정 트리 설계'),
+        P.tree ? `첫 질문 ${firstQ}, 평균 약 ${P.tree.avg}번 (하나씩 묻기 약 8.4번)` : ''],
+      ['구현', doneLine(P.map5.length && '엔트리 업다운', P.lists.length && '모둠 아키네이터(리스트)', P.fn.name && `함수 [${P.fn.name}]`),
+        P.avgA != null ? `순서 A 평균 ${P.avgA}번${P.avgB != null ? ` / 순서 B ${P.avgB}번` : ''}${P.bugs.length ? ` · 버그 ${P.bugs.length}개 해결` : ''}` : (P.bugs.length ? `버그 ${P.bugs.length}개 해결` : '')],
+      ['테스트·개선', doneLine(t1.n && `친구 ${t1.n}명 테스트`, P.improve.length && P.improve.map(x => x.t).join('·')),
+        (P.num.rate1 != null ? `정답률 ${P.num.rate1}%` : '') + (P.num.rate2 != null ? ` → ${P.num.rate2}%` : '')],
+      ['공유·확장', doneLine(P.pres[0] && '시연·발표', P.life.length && `생활 사례 ${P.life.length}개`, P.ethics.some(x => x) && '윤리 토의'),
+        P.pres[4] ? esc(P.pres[4]) : '']
+    ];
+    h += `<h2>6. 프로젝트 차트<small>6단계마다 한 일과 결정의 근거</small></h2>` +
+      table(['6단계', '우리가 한 일', '결정과 근거(증거)', '배운 점 / 아쉬운 점'], chart.map((r, i) => [`<b>${esc(r[0])}</b>`, r[1] ? esc(r[1]) : M('해당 차시'), r[2] || M('해당 차시'), `${P.refl[i].good ? esc(P.refl[i].good) : M(8)}${P.refl[i].sorry ? `<br><small>아쉬운 점: ${esc(P.refl[i].sorry)}</small>` : ''}`]));
+
+    // 7
+    h += `<h2>7. 공유와 확장<small>공유·확장</small></h2><h3>발표 다섯 칸</h3>` + kv([
+      ['1. 문제', VB(P.pres[0], 8)], ['2. 설계', VB(P.pres[1], 8)],
+      ['3. 증거', `평균 질문 수 <b>${P.num.avg != null ? P.num.avg + '번' : '?'}</b>, 정답률 <b>${P.num.rate1 != null ? P.num.rate1 + '%' : '?'}</b> → <b>${P.num.rate2 != null ? P.num.rate2 + '%' : '?'}</b> (개선 전 → 후)${P.pres[2] ? '<br>' + br(P.pres[2]) : ''}`],
+      ['4. 한계', VB(P.pres[3], 8)], ['5. 확장', VB(P.pres[4], 8)]
+    ]) + (P.demo ? `<p>시연: 듣는 모둠 친구가 직접 해 보니 <b>${esc(P.demo)}번</b> 만에 맞혔다.</p>` : '');
+    if (P.life.length) h += `<h3>생활 속 탐색 원리</h3>` + table(['생활 사례', '무엇을 찾나?', '무엇으로 후보를 줄이나?', '방법'], P.life.map(x => [esc(x.name), esc(x.what), esc(x.how), esc(x.m)])) + (P.careful ? `<p class="note">조심해야 하는 경우: ${br(P.careful)}</p>` : '');
+    h += `<h3>윤리 토의</h3>` + kv([['데이터 오염', P.ethics.some(x => x) ? P.ethics.map((x, i) => x ? `${i + 1}) ${br(x)}` : '').filter(Boolean).join('<br>') : M(8)]]);
+    if (P.bias.length) h += table(['질문', '문제점', '바꾼 질문'], P.bias.map(b => [esc(b.q), br(b.prob), br(b.fix)]));
+    if (P.ourfix) h += `<p>우리 모둠 질문 중 고칠 것: ${esc(P.ourfix)}</p>`;
+    h += `<h3>AI를 쓴 부분과 내가 직접 판단한 부분</h3><p>${VB(P.aiuse, 8)}</p>`;
+
+    // 8
+    const ex = [['1차시', '아키네이터의 비밀은 … 일 것이다', P.exit1], ['2차시', '좋은 스무고개 질문은 … 질문이다', P.exit2], ['3차시', '이진 탐색을 한 문장으로', P.exit3[0]], ['4차시', '좋은 스무고개 질문의 조건은', P.exit4[0]], ['5차시', '+1과 −1이 없으면', P.exit5[0]], ['6차시', '모든 리스트에서 같은 번호를 지우는 이유', P.exit6[0]], ['7차시', '규칙 프로그램은 정확하지만', P.exit7[0]], ['8차시', '아키네이터의 비밀을 한 문장으로', P.exit8]];
+    h += `<h2>8. 나의 생각 변화<small>출구 카드 모음</small></h2>` + table(['차시', '출구 카드', '나의 답'], ex.map(r => [esc(r[0]), esc(r[1]), r[2] ? esc(r[2]) : M(r[0].replace('차시', ''))]));
+    h += `<h3>한 문장 성찰</h3><p style="font-size:16px;font-weight:700">${me.one ? '“' + esc(me.one) + '”' : M('문서 맨 위 칸')}</p>`;
+
+    $('#doc').innerHTML = h;
+
+    // 빈칸 점검
+    const checks = [
+      ['이름', P.name, '처음 화면'], ['문제 진술', P.problem, 1], ['모둠 주제와 후보', P.topic && P.cands, 2], ['좋은 질문 고르기', P.gq.length, 2],
+      ['이진 탐색 이름과 공통 전략', P.algoName && P.common, 3], ['결정 트리', P.tree, 4], ['블록 대응표', P.map5.length, 5],
+      ['질문 순서 비교', P.avgA != null, 6], ['버그 기록', P.bugs.length, 6], ['사용자 테스트', t1.n, 7], ['개선한 점', P.improve.length, 7],
+      ['발표 다섯 칸', P.pres.every(x => x), 8], ['단계별 배운 점', P.refl.every(r => r.good), 8], ['AI를 쓴 부분', P.aiuse, 8],
+      ['프로젝트 이름', me.title, '맨 위 칸'], ['한 문장 성찰', me.one, '맨 위 칸']
+    ];
+    const miss = checks.filter(c => !c[1]);
+    $('#miss-sum').textContent = miss.length ? `· 비어 있는 곳 ${miss.length}군데` : '· 모두 채웠어요!';
+    $('#check').innerHTML = checks.map(c => `<li class="${c[1] ? 'ok' : 'bad'}">${c[1] ? '✔' : '○'} ${esc(c[0])} ${c[1] ? '' : typeof c[2] === 'number' ? `→ <a href="ws${c[2]}.html">활동지 ${c[2]}</a>` : `→ ${esc(c[2])}`}</li>`).join('');
+  }
+
+  $('#refresh').addEventListener('click', () => { render(); toast('활동지 기록을 다시 모았어요'); });
+  $('#pull').addEventListener('click', async () => {
+    if (!confirm('선생님께 제출한 내 활동지 1~8을 이 기기로 가져올까요?\n이 기기에 있는 같은 활동지 내용은 제출한 내용으로 바뀝니다.')) return;
+    const b = $('#pull'); b.disabled = true; b.textContent = '불러오는 중…';
+    const r = await PJ.pullAll();
+    b.disabled = false; b.textContent = '내 제출 모두 불러오기';
+    render(); toast(r.n ? `활동지 ${r.n}개를 불러왔어요` : '불러올 제출 기록이 없어요');
+  });
+  $('#pdf').addEventListener('click', () => { render(); toast('인쇄 창에서 ‘PDF로 저장’을 고르세요'); setTimeout(() => window.print(), 300); });
+  $('#word').addEventListener('click', () => {
+    render();
+    const u = P.user, nm = (P.name || '').replace(/[\\/:*?"<>|\s]/g, '');
+    const css = document.getElementById('doc-css').textContent;
+    const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>프로젝트 문서</title><style>${css} body{font-family:"Malgun Gothic",sans-serif}</style></head><body><div class="doc">${$('#doc').innerHTML}</div></body></html>`;
+    const blob = new Blob(['﻿', html], { type: 'application/msword' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = `아키네이터_프로젝트문서_${u.cls}반${u.grp}모둠${u.num}번${nm ? '_' + nm : ''}.doc`;
+    document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  });
+  render();
+})();
+</script>
+</body>
+</html>
