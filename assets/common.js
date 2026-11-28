@@ -58,6 +58,9 @@
   function wsKey(id, u) { return `akn:${uid(u)}:ws${id}`; }
   function meta(u) { return LS.get(`akn_meta:${uid(u)}`, { saved: {}, submitted: {} }); }
   function setMeta(m, u) { LS.set(`akn_meta:${uid(u)}`, m); }
+  /* 이름: 이 기기에만 저장 (제출·공유 시트로 보내지 않음). 최종 문서와 포스터에만 쓰임 */
+  function getName(u) { return LS.get(`akn_name:${uid(u)}`, ''); }
+  function setName(n, u) { const v = String(n || '').trim().slice(0, 12); if (v) LS.set(`akn_name:${uid(u)}`, v); else LS.del(`akn_name:${uid(u)}`); }
 
 
   /* ---------- 상태 ---------- */
@@ -263,7 +266,7 @@
     const bar = document.createElement('header');
     bar.className = 'topbar';
     bar.innerHTML = `<div class="in"><a class="brand" href="index.html">아키네이터의 비밀<small>${esc(C.SUBJECT || '')}</small></a>${wsId ? sel : ''}<span class="sp"></span>` +
-      (u ? `<span class="chip">${esc(who(u))}${viewMode ? ' · 교사 보기' : ' <button type="button" id="akn-change">바꾸기</button>'}</span>` : '') +
+      (u ? `<span class="chip">${esc(who(u))}${!viewMode && getName(u) ? ' ' + esc(getName(u)) : ''}${viewMode ? ' · 교사 보기' : ' <button type="button" id="akn-change">바꾸기</button>'}</span>` : '') +
       (wsId && !viewMode ? `<span class="savestate" id="akn-save"></span>` : '') + `</div>`;
     document.body.prepend(bar);
     if (isDemo() && !viewMode) {
@@ -397,6 +400,9 @@
     u = u || user(); if (!u) return;
     for (let i = 1; i <= 8; i++) LS.del(wsKey(i, u));
     LS.del(`akn_meta:${uid(u)}`);
+    LS.del(`akn_name:${uid(u)}`);
+    LS.del(`akn:${uid(u)}:report`);
+    LS.del(`akn:${uid(u)}:poster`);
   }
 
   /* 다른 활동지에 저장된 내 값 읽기 (예: 8차시에서 6·7차시 숫자 가져오기) */
@@ -404,7 +410,7 @@
 
   window.AKN = {
     C, WS, TABS, LS, SS, $, $$, esc, num, parseSeq, round, avg, hhmm, now,
-    user, setUser, who, uid, meta, wsKey,
+    user, setUser, who, uid, meta, wsKey, getName, setName,
     boot, ready, get, set, del, restore, clearLocal, setMeta, dynTable, api, isDemo, submit, toast, modal,
     updownGame, binarySeq, chart, PALETTE, peek,
     get viewMode() { return viewMode; }, get store() { return store; }
