@@ -5,7 +5,7 @@
 window.AKN_CONFIG = {
   // ① 구글 Apps Script 웹앱 주소 (README의 2단계에서 복사한 주소)
   //    비워 두면 '체험 모드'로 동작합니다. (이 기기에만 저장)
-  APPS_SCRIPT_URL: "",
+  APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbz13A4SxqSYTuI1-QuC4si6pcci-9zB5aNRxjGBQrVxok_v_eeA8mXrD37SvWYk_87tKg/exec",
 
   // ② 학교·과목 표시
   SCHOOL: "웅상중학교",
